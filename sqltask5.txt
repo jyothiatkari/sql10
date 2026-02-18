@@ -1,0 +1,57 @@
+1..SELECT UPPER(first_name) AS employee_name
+FROM Employees
+WHERE UPPER(first_name) LIKE 'A%'
+AND salary > 5000;
+
+
+2..SELECT LOWER(category_name) AS category,
+       AVG(price) AS avg_price
+FROM Products
+GROUP BY category_name
+HAVING LENGTH(category_name) > 5;
+
+
+3..SELECT o.order_id, UPPER(CONCAT(c.first_name, ' ', c.last_name)) AS full_name,  o.order_amount
+FROM Orders o
+INNER JOIN Customers c
+ON o.customer_id = c.customer_id
+WHERE o.order_amount > 100;
+
+
+4..SELECT 
+    employee_id,
+    REPLACE(email, 'company.com', 'example.com') AS updated_email
+FROM Employees
+WHERE email LIKE '%company.com%'
+AND department_id IS NOT NULL;
+
+5..SELECT 
+    e.employee_name,
+    d.department_name
+FROM Employees e
+INNER JOIN Departments d
+ON e.department_id = d.department_id
+WHERE LENGTH(e.employee_name) > 4;
+
+6..SELECT UPPER(employee_name) AS employee_name
+FROM NewHires
+
+UNION
+
+SELECT UPPER(employee_name)
+FROM Employees
+
+EXCEPT
+
+SELECT UPPER(employee_name)
+FROM NewHires
+INTERSECT
+SELECT UPPER(employee_name)
+FROM Employees;
+
+7..SELECT 
+    SUBSTR(product_name, 1, 3) AS first_three_letters,
+    MAX(price) AS max_price
+FROM Products
+WHERE LENGTH(product_name) > 5
+GROUP BY SUBSTR(product_name, 1, 3);
